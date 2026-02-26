@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free Investment Tools - SIP Calculator, EMI Calculator, CAGR Calculator, Lumpsum Calculator and SWP Calculator. Plan your financial future smartly.">
+<meta name="keywords" content="SIP calculator India, EMI calculator, CAGR calculator, investment tools, mutual fund calculator">
+<title>Smart Investment Tools | SIP, EMI, CAGR Calculator</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#f6f8fb;
+  color:#222;
+}
+
+header{
+  background:#0a1f44;
+  color:white;
+  padding:20px;
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+}
+
+.hero{
+  text-align:center;
+  padding:40px 20px;
+}
+
+.hero h1{
+  font-size:32px;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h2{
+  margin-top:0;
+  color:#0a1f44;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ddd;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#00b386;
+  border:none;
+  color:white;
+  font-weight:bold;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#009973;
+}
+
+.result{
+  margin-top:10px;
+  font-weight:bold;
+  color:#0a1f44;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#0a1f44;
+  color:white;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>💰 Smart Investment Tools</header>
+
+<section class="hero">
+<h1>Free Investment Calculators for Smart Financial Planning</h1>
+<p>Use our advanced SIP, EMI, CAGR and Lumpsum calculators to grow your wealth.</p>
+</section>
+
+<div class="container">
+
+<!-- SIP -->
+<div class="card">
+<h2>SIP Calculator</h2>
+<input type="number" id="sip_amount" placeholder="Monthly Investment">
+<input type="number" id="sip_rate" placeholder="Annual Return (%)">
+<input type="number" id="sip_years" placeholder="Years">
+<button onclick="calcSIP()">Calculate</button>
+<div class="result" id="sip_result"></div>
+</div>
+
+<!-- Lumpsum -->
+<div class="card">
+<h2>Lumpsum Calculator</h2>
+<input type="number" id="lump_amount" placeholder="Investment Amount">
+<input type="number" id="lump_rate" placeholder="Annual Return (%)">
+<input type="number" id="lump_years" placeholder="Years">
+<button onclick="calcLump()">Calculate</button>
+<div class="result" id="lump_result"></div>
+</div>
+
+<!-- CAGR -->
+<div class="card">
+<h2>CAGR Calculator</h2>
+<input type="number" id="cagr_start" placeholder="Starting Value">
+<input type="number" id="cagr_end" placeholder="Ending Value">
+<input type="number" id="cagr_years" placeholder="Years">
+<button onclick="calcCAGR()">Calculate</button>
+<div class="result" id="cagr_result"></div>
+</div>
+
+<!-- EMI -->
+<div class="card">
+<h2>EMI Calculator</h2>
+<input type="number" id="emi_loan" placeholder="Loan Amount">
+<input type="number" id="emi_rate" placeholder="Annual Interest (%)">
+<input type="number" id="emi_years" placeholder="Years">
+<button onclick="calcEMI()">Calculate</button>
+<div class="result" id="emi_result"></div>
+</div>
+
+<!-- SWP -->
+<div class="card">
+<h2>SWP Calculator</h2>
+<input type="number" id="swp_corpus" placeholder="Initial Corpus">
+<input type="number" id="swp_withdraw" placeholder="Monthly Withdrawal">
+<input type="number" id="swp_rate" placeholder="Annual Return (%)">
+<button onclick="calcSWP()">Calculate</button>
+<div class="result" id="swp_result"></div>
+</div>
+
+</div>
+
+<footer>
+© 2026 Smart Investment Tools | For Educational Purpose Only
+</footer>
+
+<script>
+
+function calcSIP(){
+let P = sip_amount.value;
+let r = sip_rate.value/12/100;
+let n = sip_years.value*12;
+let M = P*((Math.pow(1+r,n)-1)/r)*(1+r);
+sip_result.innerHTML = "Maturity Amount: ₹ " + M.toFixed(0);
+}
+
+function calcLump(){
+let P = lump_amount.value;
+let r = lump_rate.value/100;
+let n = lump_years.value;
+let M = P*Math.pow((1+r),n);
+lump_result.innerHTML = "Future Value: ₹ " + M.toFixed(0);
+}
+
+function calcCAGR(){
+let start = cagr_start.value;
+let end = cagr_end.value;
+let n = cagr_years.value;
+let cagr = (Math.pow(end/start,1/n)-1)*100;
+cagr_result.innerHTML = "CAGR: " + cagr.toFixed(2) + "%";
+}
+
+function calcEMI(){
+let P = emi_loan.value;
+let r = emi_rate.value/12/100;
+let n = emi_years.value*12;
+let EMI = P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+emi_result.innerHTML = "Monthly EMI: ₹ " + EMI.toFixed(0);
+}
+
+function calcSWP(){
+let corpus = swp_corpus.value;
+let withdraw = swp_withdraw.value;
+let r = swp_rate.value/12/100;
+let months = corpus / withdraw;
+swp_result.innerHTML = "Approx Duration: " + months.toFixed(0) + " months (without growth adjustment)";
+}
+
+</script>
+
+</body>
+</html>
